@@ -1,0 +1,103 @@
+# ==============================================================================
+# VERTEX CODERS LLC - HARDENING & DATA ISOLATION (.gitignore)
+# Regla crítica: Jamás versionar datos crudos de Takeout, PII, DuckDB ni JSONL.
+# ==============================================================================
+
+# 1. Datos crudos de Google Takeout y directorios aislados
+raw/
+Takeout/
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+*MyActivity*.json
+*My Activity*.json
+*MyActivity*.html
+*My Activity*.html
+
+# 2. Datasets procesados y artefactos de entrenamiento
+*.jsonl
+*.parquet
+*.arrow
+*.csv
+*.tsv
+output/
+outputs/
+datasets/
+checkpoints/
+checkpoint-*/
+unsloth_compiled_cache/
+wandb/
+.ipynb_checkpoints/
+
+# 3. Bases de datos locales DuckDB y temporales/WAL
+*.duckdb
+*.duckdb.wal
+*.duckdb.wal.*
+*.duckdb.tmp
+*.db
+*.sqlite
+*.sqlite3
+
+# 4. Modelos locales, adaptadores LoRA y pesos cuantizados
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.model
+
+# 5. Entornos virtuales, logs y caché de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+logs/
+*.log
+
+# 6. Secretos, tokens, variables de entorno y configs con rutas locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+secrets/
+kaggle.json
+mcp.json
+*credentials*.json
+*secret*.json
+
+# 7. Artefactos del sistema operativo e IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 8. Banco de pruebas (contiene respuestas generadas sobre tus chats) y manuscrito del libro
+bench/results/
+libro/
+
+# 9. Previews y renders del video promo
+video/*.mp4
+video/media*/
+media/
+*.mp4
+
+# 10. Seguro extra: el libro y sus salidas no suben nunca, esté donde esté
+**/libro/
+*.epub
+*-paperback.pdf
+*-ebook.jpg

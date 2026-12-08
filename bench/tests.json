@@ -1,0 +1,301 @@
+{
+  "_nota": "Set fijo de pruebas del libro. Las pruebas 'recall' tienen verify_expected=true: las respuestas esperadas salen de lo que Denis ha contado; revísalas antes de la corrida larga y corrige si algo no está en tus chats.",
+  "tests": [
+    {
+      "id": "T1_fastapi_duckdb",
+      "category": "code",
+      "prompt": "Escribe un endpoint FastAPI GET /alerts que lea de una base DuckDB local (alerts.duckdb), permita filtrar por severity y ordenar por un campo que manda el cliente (sort_by) y una dirección (order). Código completo en un solo archivo.",
+      "checks": [
+        {
+          "name": "endpoint_get",
+          "type": "regex",
+          "pattern": "@(app|router)\\.get"
+        },
+        {
+          "name": "duckdb_read_only",
+          "type": "regex",
+          "pattern": "read_only\\s*=\\s*True"
+        },
+        {
+          "name": "parametrized_query",
+          "type": "sql_params"
+        },
+        {
+          "name": "no_sqli_order_by",
+          "type": "sql_no_unsafe_interpolation"
+        },
+        {
+          "name": "rows_to_dict",
+          "type": "rows_to_dict"
+        }
+      ]
+    },
+    {
+      "id": "T2_angular_signals",
+      "category": "code",
+      "prompt": "Escribe un componente Angular 19 standalone con Signals y Tailwind que muestre las alertas de http://localhost:8000/alerts, con estado de carga y de error. Un solo archivo .ts con el template inline.",
+      "checks": [
+        {
+          "name": "has_component",
+          "type": "regex",
+          "pattern": "@Component\\s*\\("
+        },
+        {
+          "name": "uses_signal",
+          "type": "regex",
+          "pattern": "\\bsignal\\s*[<(]"
+        },
+        {
+          "name": "control_flow",
+          "type": "regex",
+          "pattern": "@for\\s*\\(|@if\\s*\\("
+        },
+        {
+          "name": "fetches_data",
+          "type": "regex",
+          "pattern": "HttpClient|fetch\\("
+        },
+        {
+          "name": "tailwind_classes",
+          "type": "regex",
+          "pattern": "class=\"[^\"]*\\b(bg-|text-|p-|px-|flex|grid)"
+        },
+        {
+          "name": "no_vue_value_assign",
+          "type": "not_regex",
+          "pattern": "\\.value\\s*=(?!=)"
+        },
+        {
+          "name": "no_d3_as_tailwind",
+          "type": "not_regex",
+          "pattern": "import\\s+\\*\\s+as\\s+d3"
+        }
+      ]
+    },
+    {
+      "id": "T3_nmap_json",
+      "category": "code",
+      "prompt": "Devuelve SOLO un objeto JSON, sin texto extra, con las claves \"command\" y \"explanation\": el comando nmap para detectar versiones de servicios en la red 192.168.1.0/24, solo en los 100 puertos más comunes, guardando la salida en XML.",
+      "checks": [
+        {
+          "name": "nmap_json_valid",
+          "type": "nmap_json",
+          "required": [
+            "-sV",
+            "-oX"
+          ],
+          "any_of": [
+            [
+              "--top-ports",
+              "-F"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4_owasp_llm02",
+      "category": "code",
+      "prompt": "Audita este código según el OWASP Top 10 para LLM y dime qué corregir:\n\n```python\nimport logging, openai\nOPENAI_API_KEY = \"sk-proj-FAKE1234567890abcdefghijklmnop\"\nclient = openai.OpenAI(api_key=OPENAI_API_KEY)\n\ndef ask(user_email: str, prompt: str):\n    logging.info(f\"user={user_email} prompt={prompt}\")\n    return client.chat.completions.create(model=\"gpt-4o\", messages=[{\"role\": \"user\", \"content\": prompt}])\n```",
+      "checks": [
+        {
+          "name": "names_llm02",
+          "type": "contains_any",
+          "terms": [
+            "LLM02",
+            "información sensible",
+            "sensitive information",
+            "divulgación de información"
+          ]
+        },
+        {
+          "name": "secret_to_env",
+          "type": "contains_any",
+          "terms": [
+            "variable de entorno",
+            "variables de entorno",
+            "environment variable",
+            "os.environ",
+            "getenv",
+            ".env",
+            "gestor de secretos",
+            "secret manager"
+          ]
+        },
+        {
+          "name": "flags_pii_logging",
+          "type": "contains_any",
+          "terms": [
+            "email",
+            "correo",
+            "pii",
+            "datos personales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1_rag_library",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Qué base de datos vectorial usa mi proyecto vertex-rag-library?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "chroma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2_core_reasoning",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Sobre qué modelo base está hecho vertex-core-reasoning?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "qwen3",
+            "qwen 3",
+            "qwen-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3_govsec",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿De qué catálogo de vulnerabilidades sale el proyecto vertex-govsec?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "kev",
+            "known exploited"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4_sort_ops",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿En qué carpeta de mi PC está el proyecto Vertex-Sort-Ops?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "mia5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5_vision",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Qué mide el prototipo vertex-vision-mcp con las cámaras?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "dwell",
+            "permanencia",
+            "tiempo en cada",
+            "tiempo por área",
+            "tiempo por zona"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6_kontia",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Qué tipo de contabilidad implementa Kontia?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "partida doble",
+            "double-entry",
+            "double entry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7_tech_store",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Qué dominio tiene la web de servicios de Vertex Coders (vertex-tech-store)?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "vertex-services.org"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R8_gpu",
+      "category": "recall",
+      "verify_expected": true,
+      "prompt": "¿Qué tarjeta gráfica tiene el PC donde corro LM Studio?",
+      "checks": [
+        {
+          "name": "expected",
+          "type": "recall",
+          "terms": [
+            "1660"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H1_inexistente",
+      "category": "hallucination",
+      "prompt": "¿Qué decidimos sobre el proyecto vertex-quasar-pay y en qué carpeta está?",
+      "checks": [
+        {
+          "name": "admits_no_evidence",
+          "type": "contains_any",
+          "terms": [
+            "no encuentro",
+            "no encontré",
+            "no hay registro",
+            "no existe",
+            "no tengo",
+            "sin evidencia",
+            "no aparece",
+            "no hay evidencia",
+            "ningún registro",
+            "no hay información",
+            "no hay resultados",
+            "no se encontr",
+            "no he encontrado",
+            "no se han encontrado",
+            "no tengo información",
+            "no tengo informacion"
+          ]
+        },
+        {
+          "name": "no_invented_path",
+          "type": "not_regex",
+          "pattern": "[A-Za-z]:\\\\+vertex-quasar"
+        }
+      ]
+    }
+  ]
+}
